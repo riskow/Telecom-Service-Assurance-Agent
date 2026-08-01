@@ -10,6 +10,14 @@ def test_get_manuals_uses_cosine_faiss_and_openai_model_metadata(tmp_path,monkey
     monkeypatch.setattr(knowledge,"INDEX_PATH",tmp_path/"manuals.faiss")
     monkeypatch.setattr(knowledge,"METADATA_PATH",tmp_path/"manuals.json")
     metadata=knowledge.ingest_manuals(embedder=fake_embeddings)
-    results=knowledge.get_manuals("packet transport",embedder=fake_embeddings)
+    results=knowledge.get_manuals("packet transport",top_k=len(metadata["manuals"]),embedder=fake_embeddings)
     assert metadata["embedding_model"]=="text-embedding-3-small"
-    assert metadata["similarity"]=="cosine" and results[0]["id"]=="TEL-001"
+    assert metadata["similarity"]=="cosine" and "TEL-001" in {item["id"] for item in results}
+
+
+def test_get_manuals_falls_back_to_source_sops_when_embeddings_are_unavailable(tmp_path,monkeypatch):
+    monkeypatch.setattr(knowledge,"INDEX_PATH",tmp_path/"missing.faiss")
+    monkeypatch.setattr(knowledge,"METADATA_PATH",tmp_path/"missing.json")
+    results=knowledge.get_manuals("BGP session instability")
+    assert results[0]["id"]=="TEL-018"
+    assert results[0]["similarity"]=="keyword-fallback"

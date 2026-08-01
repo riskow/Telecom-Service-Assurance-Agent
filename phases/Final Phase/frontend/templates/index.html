@@ -8,8 +8,10 @@
   <title>Telecom AI Agent Framework</title>
   <link rel="icon" href="/static/images/network-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/css/style.css?v=20260801-2">
+  <link rel="stylesheet" href="/static/css/approvals.css?v=20260801-1">
+  <link rel="stylesheet" href="/static/css/memory.css?v=20260801-1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-  <script src="/static/js/dashboard.js?v=20260801-2" defer></script>
+  <script src="/static/js/dashboard.js?v=20260801-7" defer></script>
 </head>
 <body>
   <aside class="sidebar">
@@ -18,6 +20,8 @@
       <button class="nav-link active" data-section="dashboard">Overview</button>
       <button class="nav-link" data-section="agents">Agents</button>
       <button class="nav-link" data-section="workflows">Workflows</button>
+      <button class="nav-link" data-section="approvals">Human Approvals</button>
+      <button class="nav-link" data-section="memory">Memory &amp; Feedback</button>
       <button class="nav-link" data-section="telemetry">Telemetry</button>
     </nav>
     <div class="system-state"><span class="status-dot"></span><div><strong>Framework online</strong><small>Simulated network twin</small></div></div>
@@ -35,13 +39,14 @@
           <article class="metric-card"><span>Services monitored</span><strong id="servicesCount">—</strong><small>Network inventory</small></article>
           <article class="metric-card"><span>Active anomalies</span><strong id="anomaliesCount">—</strong><small>Threshold violations</small></article>
           <article class="metric-card"><span>Agents online</span><strong id="agentsCount">4</strong><small>All specialized roles</small></article>
+          <article class="metric-card"><span>Pending approvals</span><strong id="approvalsCount">0</strong><small>Execution is blocked</small></article>
           <article class="metric-card"><span>Resolved workflows</span><strong id="resolvedCount">0</strong><small>Current API session</small></article>
         </div>
         <div class="content-grid">
-          <article class="panel span-2"><div class="panel-heading"><div><p class="eyebrow">AUTONOMOUS CONTROL LOOP</p><h2>Resolve a network anomaly</h2></div><span class="safe-badge">SIMULATED EXECUTION</span></div>
-            <div class="resolver"><label for="serviceSelect">Target service</label><select id="serviceSelect"></select><button id="resolveButton" class="button primary">Detect and resolve</button></div>
-            <div class="workflow-path"><span>Detect</span><i>→</i><span>Share context</span><i>→</i><span>Plan</span><i>→</i><span>Execute</span><i>→</i><span>Validate</span></div>
-            <div id="workflowResult" class="result empty">Select a service to begin an autonomous workflow.</div>
+          <article class="panel span-2"><div class="panel-heading"><div><p class="eyebrow">HUMAN-GATED CONTROL LOOP</p><h2>Detect and prepare remediation</h2></div><span id="approvalGateBadge" class="safe-badge">READY</span></div>
+            <div class="resolver"><label for="serviceSelect">Target service</label><select id="serviceSelect"></select><button id="resolveButton" class="button primary">Detect and plan</button></div>
+            <div class="workflow-path"><span>Detect</span><i>→</i><span>Plan</span><i>→</i><span>Human approval</span><i>→</i><span>Execute</span><i>→</i><span>Validate</span></div>
+            <div id="workflowResult" class="result empty">Select a service to prepare a human-gated workflow.</div>
           </article>
           <article class="panel"><div class="panel-heading"><h2>Service health</h2></div><div class="chart-wrap"><canvas id="serviceHealthChart"></canvas></div></article>
           <article class="panel span-3"><div class="panel-heading"><h2>Recent agent events</h2></div><div id="eventsContainer" class="events"><div class="empty">No workflow events yet.</div></div></article>
@@ -57,6 +62,33 @@
       <section id="workflows" class="section">
         <div class="section-intro"><div><p class="eyebrow">AUDITABLE AUTOMATION</p><h2>Workflow history</h2></div></div>
         <div class="table-wrap"><table><thead><tr><th>Workflow</th><th>Service</th><th>State</th><th>Anomaly</th><th>Latency</th><th>ACP messages</th></tr></thead><tbody id="workflowsBody"></tbody></table></div>
+      </section>
+
+      <section id="approvals" class="section">
+        <div class="section-intro"><div><p class="eyebrow">MANDATORY CHANGE CONTROL</p><h2>Human approvals</h2></div><span class="safe-badge">EXECUTION BLOCKED UNTIL APPROVED</span></div>
+        <article class="panel approval-identity"><label for="approverName">Approver name</label><input id="approverName" type="text" value="NOC Engineer" maxlength="80"><p class="note">The approver and decision are written to MCP context and the workflow event trail.</p></article>
+        <div id="approvalCards" class="approval-grid"><div class="empty">No plans are waiting for approval.</div></div>
+      </section>
+
+      <section id="memory" class="section">
+        <div class="section-intro"><div><p class="eyebrow">OPERATOR CONTEXT</p><h2>Memory and adaptive behaviour</h2></div></div>
+        <div class="memory-grid">
+          <article class="panel"><h2>Multi-turn investigation</h2>
+            <label for="sessionId">Session ID</label><input id="sessionId" value="noc-demo" maxlength="80">
+            <div id="conversationHistory" class="conversation"><div class="empty">Ask about a service to start a session.</div></div>
+            <div class="message-row"><input id="operatorMessage" placeholder="Investigate ENT-5G-001"><button id="sendMessage" class="button primary">Send</button></div>
+            <div class="memory-actions"><button id="resetShortMemory" class="button secondary">Reset conversation</button><button id="resetAllMemory" class="button reject">Reset all memory</button></div>
+            <p class="note">Working context retains up to 12 turns for 30 minutes. Full reset also removes retained feedback preferences.</p>
+          </article>
+          <article class="panel"><h2>Operator feedback</h2>
+            <label for="feedbackWorkflow">Workflow</label><select id="feedbackWorkflow"></select>
+            <label for="feedbackRating">Rating</label><select id="feedbackRating"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Acceptable</option><option value="2">2 - Needs improvement</option><option value="1">1 - Poor</option></select>
+            <label for="feedbackComment">What should change?</label><textarea id="feedbackComment" rows="4" placeholder="Example: Give more evidence and explain why."></textarea>
+            <button id="submitFeedback" class="button primary">Store feedback</button>
+            <div id="adaptationResult" class="adaptation empty">No adaptation recorded in this session.</div>
+            <p class="note">Feedback changes explanation detail only. It cannot alter approved actions, guardrails, or human approval.</p>
+          </article>
+        </div>
       </section>
 
       <section id="telemetry" class="section">

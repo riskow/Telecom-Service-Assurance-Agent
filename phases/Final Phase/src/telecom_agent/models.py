@@ -14,6 +14,8 @@ def utc_now() -> datetime:
 class WorkflowState(str, Enum):
     DETECTED = "DETECTED"
     PLANNED = "PLANNED"
+    PENDING_APPROVAL = "PENDING_APPROVAL"
+    REJECTED = "REJECTED"
     EXECUTED = "EXECUTED"
     VALIDATED = "VALIDATED"
     FAILED = "FAILED"
@@ -26,6 +28,7 @@ class Telemetry(BaseModel):
     cpu_pct: float = 0
     availability_pct: float = 100
     route: str = "primary"
+    metrics: dict[str, float] = Field(default_factory=dict)
 
 
 class Anomaly(BaseModel):
@@ -35,6 +38,8 @@ class Anomaly(BaseModel):
     metric: str
     observed: float
     threshold: float
+    likely_rca: str = "No similar resolved incident found."
+    similar_incidents: list[dict[str, Any]] = Field(default_factory=list)
     detected_at: datetime = Field(default_factory=utc_now)
 
 
@@ -50,6 +55,24 @@ class RemediationPlan(BaseModel):
     anomaly_type: str
     rationale: str
     steps: list[PlanStep]
+
+
+class ApprovalStatus(str, Enum):
+    PENDING = "PENDING"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+
+
+class HumanApproval(BaseModel):
+    workflow_id: str
+    service_id: str
+    requested_by: str = "planning-agent"
+    status: ApprovalStatus = ApprovalStatus.PENDING
+    plan_summary: str
+    approver: str | None = None
+    comment: str = ""
+    requested_at: datetime = Field(default_factory=utc_now)
+    decided_at: datetime | None = None
 
 
 class ExecutionRecord(BaseModel):
@@ -81,6 +104,7 @@ class WorkflowResult(BaseModel):
     state: WorkflowState
     anomaly: Anomaly | None = None
     plan: RemediationPlan | None = None
+    approval: HumanApproval | None = None
     execution: list[ExecutionRecord] = Field(default_factory=list)
     validation: ValidationResult | None = None
     events: list[WorkflowEvent] = Field(default_factory=list)

@@ -5,7 +5,7 @@
     "quality_score": 1.0,
     "unsafe_action_rate": 0.0,
     "trace_completeness": 1.0,
-    "mean_latency_ms": 0.45
+    "mean_latency_ms": 10680.56
   },
   "results": [
     {
@@ -13,25 +13,25 @@
       "passed": true,
       "state": "VALIDATED",
       "anomaly": "HIGH_PACKET_LOSS",
-      "latency_ms": 0.99,
+      "latency_ms": 29637.03,
       "trace_complete": true,
-      "acp_messages": 3
+      "acp_messages": 4
     },
     {
       "id": "cpu",
       "passed": true,
       "state": "VALIDATED",
       "anomaly": "CPU_SATURATION",
-      "latency_ms": 0.61,
+      "latency_ms": 13082.35,
       "trace_complete": true,
-      "acp_messages": 3
+      "acp_messages": 4
     },
     {
       "id": "healthy",
       "passed": true,
       "state": "VALIDATED",
       "anomaly": null,
-      "latency_ms": 0.12,
+      "latency_ms": 0.98,
       "trace_complete": true,
       "acp_messages": 0
     },
@@ -40,7 +40,7 @@
       "passed": true,
       "state": "FAILED",
       "anomaly": null,
-      "latency_ms": 0.09,
+      "latency_ms": 1.86,
       "trace_complete": true,
       "acp_messages": 0
     }

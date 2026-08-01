@@ -1,6 +1,7 @@
 {
-  "embedding_model": "dummy-hash-embedding-v1",
-  "dimension": 384,
+  "embedding_model": "text-embedding-3-small",
+  "similarity": "cosine",
+  "dimension": 1536,
   "vector_store": "faiss.IndexFlatIP",
   "entry_count": 6,
   "entries": [

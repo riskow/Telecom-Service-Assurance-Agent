@@ -1,0 +1,587 @@
+[
+  {
+    "interaction": 1,
+    "service_id": "ENT-5G-001",
+    "state": "VALIDATED",
+    "anomaly": {
+      "service_id": "ENT-5G-001",
+      "anomaly_type": "HIGH_PACKET_LOSS",
+      "severity": "MAJOR",
+      "metric": "packet_loss_pct",
+      "observed": 8.4,
+      "threshold": 2.0,
+      "likely_rca": "Congested primary transport path",
+      "similar_incidents": [
+        {
+          "anomaly_type": "HIGH_PACKET_LOSS",
+          "rca": "Congested primary transport path",
+          "action": "reroute_traffic",
+          "score": 1.0
+        },
+        {
+          "workflow_id": "e621990b-264c-4179-9c0a-740e0a3e89c4",
+          "service_id": "ENT-5G-001",
+          "anomaly_type": "HIGH_PACKET_LOSS",
+          "rca": "Congested primary transport path",
+          "action": "reroute_traffic",
+          "evidence": [
+            "packet_loss_pct 8.4 -> 0.4",
+            "availability 96.2% -> 99.95%"
+          ],
+          "score": 1.0
+        },
+        {
+          "workflow_id": "67cd2a1e-77a2-4dda-a58b-7b862268cf66",
+          "service_id": "ENT-5G-001",
+          "anomaly_type": "HIGH_PACKET_LOSS",
+          "rca": "Congested primary transport path",
+          "action": "reroute_traffic",
+          "evidence": [
+            "packet_loss_pct 8.4 -> 0.4",
+            "availability 96.2% -> 99.95%"
+          ],
+          "score": 1.0
+        }
+      ],
+      "detected_at": "2026-08-01T16:03:56.170993Z"
+    },
+    "plan": {
+      "service_id": "ENT-5G-001",
+      "anomaly_type": "HIGH_PACKET_LOSS",
+      "rationale": "Packet loss exceeds the service threshold; use the protected route. Likely RCA from similar incidents: Congested primary transport path. Grounded by manual TEL-007: High latency remediation.",
+      "steps": [
+        {
+          "order": 1,
+          "action": "reroute_traffic",
+          "parameters": {
+            "route": "protected"
+          },
+          "rollback": "restore_primary_route"
+        }
+      ]
+    },
+    "execution": [
+      {
+        "step": 1,
+        "action": "reroute_traffic",
+        "success": true,
+        "detail": "Traffic moved to protected route"
+      }
+    ],
+    "validation": {
+      "service_id": "ENT-5G-001",
+      "resolved": true,
+      "before": {
+        "service_id": "ENT-5G-001",
+        "packet_loss_pct": 8.4,
+        "latency_ms": 142.0,
+        "cpu_pct": 54.0,
+        "availability_pct": 96.2,
+        "route": "primary",
+        "metrics": {}
+      },
+      "after": {
+        "service_id": "ENT-5G-001",
+        "packet_loss_pct": 0.4,
+        "latency_ms": 31.0,
+        "cpu_pct": 54.0,
+        "availability_pct": 99.95,
+        "route": "protected",
+        "metrics": {}
+      },
+      "checks": [
+        "packet_loss_pct 8.4 -> 0.4",
+        "availability 96.2% -> 99.95%"
+      ]
+    },
+    "agent_events": [
+      {
+        "agent": "orchestrator",
+        "action": "dispatch",
+        "status": "RUNNING",
+        "detail": "Assigned telemetry inspection for ENT-5G-001",
+        "timestamp": "2026-08-01T16:03:56.163559Z"
+      },
+      {
+        "agent": "diagnostic-agent",
+        "action": "detect",
+        "status": "COMPLETED",
+        "detail": "HIGH_PACKET_LOSS: packet_loss_pct=8.4 breached 2.0",
+        "timestamp": "2026-08-01T16:03:56.170993Z"
+      },
+      {
+        "agent": "diagnostic-agent",
+        "action": "historical_rca",
+        "status": "COMPLETED",
+        "detail": "RCA: Congested primary transport path; similar incidents: 3",
+        "timestamp": "2026-08-01T16:03:56.170993Z"
+      },
+      {
+        "agent": "rag-retrieval",
+        "action": "get_manuals",
+        "status": "COMPLETED",
+        "detail": "Retrieved 3 manual(s) using cosine similarity",
+        "timestamp": "2026-08-01T16:04:07.292456Z"
+      },
+      {
+        "agent": "planning-agent",
+        "action": "plan",
+        "status": "COMPLETED",
+        "detail": "Packet loss exceeds the service threshold; use the protected route. Likely RCA from similar incidents: Congested primary transport path. Grounded by manual TEL-007: High latency remediation.",
+        "timestamp": "2026-08-01T16:04:07.292456Z"
+      },
+      {
+        "agent": "memory",
+        "action": "apply_preference",
+        "status": "COMPLETED",
+        "detail": "Applied standard response style for session default",
+        "timestamp": "2026-08-01T16:04:07.292456Z"
+      },
+      {
+        "agent": "planning-agent",
+        "action": "request_approval",
+        "status": "PENDING",
+        "detail": "Plan sent for mandatory human approval",
+        "timestamp": "2026-08-01T16:04:07.292456Z"
+      },
+      {
+        "agent": "human-approver",
+        "action": "approve",
+        "status": "APPROVED",
+        "detail": "Approved by Demo NOC Engineer",
+        "timestamp": "2026-08-01T16:04:07.292456Z"
+      },
+      {
+        "agent": "execution-agent",
+        "action": "execute",
+        "status": "COMPLETED",
+        "detail": "Traffic moved to protected route",
+        "timestamp": "2026-08-01T16:04:07.292456Z"
+      },
+      {
+        "agent": "validation-agent",
+        "action": "validate",
+        "status": "COMPLETED",
+        "detail": "packet_loss_pct 8.4 -> 0.4; availability 96.2% -> 99.95%",
+        "timestamp": "2026-08-01T16:04:07.317939Z"
+      },
+      {
+        "agent": "orchestrator",
+        "action": "complete",
+        "status": "VALIDATED",
+        "detail": "Approved change validated",
+        "timestamp": "2026-08-01T16:04:07.317939Z"
+      }
+    ],
+    "acp_message_count": 4,
+    "error": null
+  },
+  {
+    "interaction": 2,
+    "service_id": "ENT-5G-003",
+    "state": "VALIDATED",
+    "anomaly": {
+      "service_id": "ENT-5G-003",
+      "anomaly_type": "CPU_SATURATION",
+      "severity": "MAJOR",
+      "metric": "cpu_pct",
+      "observed": 94.0,
+      "threshold": 85.0,
+      "likely_rca": "Traffic growth exhausted available compute",
+      "similar_incidents": [
+        {
+          "anomaly_type": "CPU_SATURATION",
+          "rca": "Traffic growth exhausted available compute",
+          "action": "scale_capacity",
+          "score": 1.0
+        },
+        {
+          "workflow_id": "0c3b2ecf-b711-4a4c-ac2d-aabd2b0ce80f",
+          "service_id": "ENT-5G-003",
+          "anomaly_type": "CPU_SATURATION",
+          "rca": "Traffic growth exhausted available compute",
+          "action": "scale_capacity",
+          "evidence": [
+            "cpu_pct 94.0 -> 55.0",
+            "availability 98.4% -> 99.9%"
+          ],
+          "score": 1.0
+        },
+        {
+          "workflow_id": "c2dcf50a-e609-4f2d-ba3b-3a7d03621b02",
+          "service_id": "ENT-5G-003",
+          "anomaly_type": "CPU_SATURATION",
+          "rca": "Traffic growth exhausted available compute",
+          "action": "scale_capacity",
+          "evidence": [
+            "cpu_pct 94.0 -> 55.0",
+            "availability 98.4% -> 99.9%"
+          ],
+          "score": 1.0
+        }
+      ],
+      "detected_at": "2026-08-01T16:04:07.390298Z"
+    },
+    "plan": {
+      "service_id": "ENT-5G-003",
+      "anomaly_type": "CPU_SATURATION",
+      "rationale": "CPU exceeds the safe operating threshold; add temporary capacity. Likely RCA from similar incidents: Traffic growth exhausted available compute. Grounded by manual TEL-002: 5G core compute saturation.",
+      "steps": [
+        {
+          "order": 1,
+          "action": "scale_capacity",
+          "parameters": {
+            "target_cpu_pct": 55
+          },
+          "rollback": "remove_temporary_capacity"
+        }
+      ]
+    },
+    "execution": [
+      {
+        "step": 1,
+        "action": "scale_capacity",
+        "success": true,
+        "detail": "Additional simulated capacity activated"
+      }
+    ],
+    "validation": {
+      "service_id": "ENT-5G-003",
+      "resolved": true,
+      "before": {
+        "service_id": "ENT-5G-003",
+        "packet_loss_pct": 1.1,
+        "latency_ms": 61.0,
+        "cpu_pct": 94.0,
+        "availability_pct": 98.4,
+        "route": "primary",
+        "metrics": {}
+      },
+      "after": {
+        "service_id": "ENT-5G-003",
+        "packet_loss_pct": 1.1,
+        "latency_ms": 35.0,
+        "cpu_pct": 55.0,
+        "availability_pct": 99.9,
+        "route": "primary",
+        "metrics": {}
+      },
+      "checks": [
+        "cpu_pct 94.0 -> 55.0",
+        "availability 98.4% -> 99.9%"
+      ]
+    },
+    "agent_events": [
+      {
+        "agent": "orchestrator",
+        "action": "dispatch",
+        "status": "RUNNING",
+        "detail": "Assigned telemetry inspection for ENT-5G-003",
+        "timestamp": "2026-08-01T16:04:07.321988Z"
+      },
+      {
+        "agent": "diagnostic-agent",
+        "action": "detect",
+        "status": "COMPLETED",
+        "detail": "CPU_SATURATION: cpu_pct=94.0 breached 85.0",
+        "timestamp": "2026-08-01T16:04:07.391063Z"
+      },
+      {
+        "agent": "diagnostic-agent",
+        "action": "historical_rca",
+        "status": "COMPLETED",
+        "detail": "RCA: Traffic growth exhausted available compute; similar incidents: 3",
+        "timestamp": "2026-08-01T16:04:07.391063Z"
+      },
+      {
+        "agent": "rag-retrieval",
+        "action": "get_manuals",
+        "status": "COMPLETED",
+        "detail": "Retrieved 3 manual(s) using cosine similarity",
+        "timestamp": "2026-08-01T16:04:18.001123Z"
+      },
+      {
+        "agent": "planning-agent",
+        "action": "plan",
+        "status": "COMPLETED",
+        "detail": "CPU exceeds the safe operating threshold; add temporary capacity. Likely RCA from similar incidents: Traffic growth exhausted available compute. Grounded by manual TEL-002: 5G core compute saturation.",
+        "timestamp": "2026-08-01T16:04:18.001123Z"
+      },
+      {
+        "agent": "memory",
+        "action": "apply_preference",
+        "status": "COMPLETED",
+        "detail": "Applied standard response style for session default",
+        "timestamp": "2026-08-01T16:04:18.001123Z"
+      },
+      {
+        "agent": "planning-agent",
+        "action": "request_approval",
+        "status": "PENDING",
+        "detail": "Plan sent for mandatory human approval",
+        "timestamp": "2026-08-01T16:04:18.007122Z"
+      },
+      {
+        "agent": "human-approver",
+        "action": "approve",
+        "status": "APPROVED",
+        "detail": "Approved by Demo NOC Engineer",
+        "timestamp": "2026-08-01T16:04:18.008941Z"
+      },
+      {
+        "agent": "execution-agent",
+        "action": "execute",
+        "status": "COMPLETED",
+        "detail": "Additional simulated capacity activated",
+        "timestamp": "2026-08-01T16:04:18.009412Z"
+      },
+      {
+        "agent": "validation-agent",
+        "action": "validate",
+        "status": "COMPLETED",
+        "detail": "cpu_pct 94.0 -> 55.0; availability 98.4% -> 99.9%",
+        "timestamp": "2026-08-01T16:04:18.029704Z"
+      },
+      {
+        "agent": "orchestrator",
+        "action": "complete",
+        "status": "VALIDATED",
+        "detail": "Approved change validated",
+        "timestamp": "2026-08-01T16:04:18.029704Z"
+      }
+    ],
+    "acp_message_count": 4,
+    "error": null
+  },
+  {
+    "interaction": 3,
+    "service_id": "ENT-5G-002",
+    "state": "VALIDATED",
+    "anomaly": null,
+    "plan": null,
+    "execution": [],
+    "validation": null,
+    "agent_events": [
+      {
+        "agent": "orchestrator",
+        "action": "dispatch",
+        "status": "RUNNING",
+        "detail": "Assigned telemetry inspection for ENT-5G-002",
+        "timestamp": "2026-08-01T16:04:18.030699Z"
+      },
+      {
+        "agent": "diagnostic-agent",
+        "action": "detect",
+        "status": "HEALTHY",
+        "detail": "No threshold breach detected; no execution required",
+        "timestamp": "2026-08-01T16:04:18.030699Z"
+      }
+    ],
+    "acp_message_count": 0,
+    "error": null
+  },
+  {
+    "interaction": 4,
+    "service_id": "UNKNOWN-999",
+    "state": "FAILED",
+    "anomaly": null,
+    "plan": null,
+    "execution": [],
+    "validation": null,
+    "agent_events": [
+      {
+        "agent": "orchestrator",
+        "action": "dispatch",
+        "status": "RUNNING",
+        "detail": "Assigned telemetry inspection for UNKNOWN-999",
+        "timestamp": "2026-08-01T16:04:18.030699Z"
+      },
+      {
+        "agent": "orchestrator",
+        "action": "error",
+        "status": "FAILED",
+        "detail": "KeyError: 'Unknown service: UNKNOWN-999'",
+        "timestamp": "2026-08-01T16:04:18.030699Z"
+      }
+    ],
+    "acp_message_count": 0,
+    "error": "'Unknown service: UNKNOWN-999'"
+  },
+  {
+    "interaction": 5,
+    "service_id": "ENT-5G-001",
+    "state": "VALIDATED",
+    "anomaly": {
+      "service_id": "ENT-5G-001",
+      "anomaly_type": "HIGH_PACKET_LOSS",
+      "severity": "MAJOR",
+      "metric": "packet_loss_pct",
+      "observed": 8.4,
+      "threshold": 2.0,
+      "likely_rca": "Congested primary transport path",
+      "similar_incidents": [
+        {
+          "anomaly_type": "HIGH_PACKET_LOSS",
+          "rca": "Congested primary transport path",
+          "action": "reroute_traffic",
+          "score": 1.0
+        },
+        {
+          "workflow_id": "e621990b-264c-4179-9c0a-740e0a3e89c4",
+          "service_id": "ENT-5G-001",
+          "anomaly_type": "HIGH_PACKET_LOSS",
+          "rca": "Congested primary transport path",
+          "action": "reroute_traffic",
+          "evidence": [
+            "packet_loss_pct 8.4 -> 0.4",
+            "availability 96.2% -> 99.95%"
+          ],
+          "score": 1.0
+        },
+        {
+          "workflow_id": "67cd2a1e-77a2-4dda-a58b-7b862268cf66",
+          "service_id": "ENT-5G-001",
+          "anomaly_type": "HIGH_PACKET_LOSS",
+          "rca": "Congested primary transport path",
+          "action": "reroute_traffic",
+          "evidence": [
+            "packet_loss_pct 8.4 -> 0.4",
+            "availability 96.2% -> 99.95%"
+          ],
+          "score": 1.0
+        }
+      ],
+      "detected_at": "2026-08-01T16:04:18.101740Z"
+    },
+    "plan": {
+      "service_id": "ENT-5G-001",
+      "anomaly_type": "HIGH_PACKET_LOSS",
+      "rationale": "Packet loss exceeds the service threshold; use the protected route. Likely RCA from similar incidents: Congested primary transport path. Grounded by manual TEL-007: High latency remediation.",
+      "steps": [
+        {
+          "order": 1,
+          "action": "reroute_traffic",
+          "parameters": {
+            "route": "protected"
+          },
+          "rollback": "restore_primary_route"
+        }
+      ]
+    },
+    "execution": [
+      {
+        "step": 1,
+        "action": "reroute_traffic",
+        "success": true,
+        "detail": "Traffic moved to protected route"
+      }
+    ],
+    "validation": {
+      "service_id": "ENT-5G-001",
+      "resolved": true,
+      "before": {
+        "service_id": "ENT-5G-001",
+        "packet_loss_pct": 8.4,
+        "latency_ms": 142.0,
+        "cpu_pct": 54.0,
+        "availability_pct": 96.2,
+        "route": "primary",
+        "metrics": {}
+      },
+      "after": {
+        "service_id": "ENT-5G-001",
+        "packet_loss_pct": 0.4,
+        "latency_ms": 31.0,
+        "cpu_pct": 54.0,
+        "availability_pct": 99.95,
+        "route": "protected",
+        "metrics": {}
+      },
+      "checks": [
+        "packet_loss_pct 8.4 -> 0.4",
+        "availability 96.2% -> 99.95%"
+      ]
+    },
+    "agent_events": [
+      {
+        "agent": "orchestrator",
+        "action": "dispatch",
+        "status": "RUNNING",
+        "detail": "Assigned telemetry inspection for ENT-5G-001",
+        "timestamp": "2026-08-01T16:04:18.036084Z"
+      },
+      {
+        "agent": "diagnostic-agent",
+        "action": "detect",
+        "status": "COMPLETED",
+        "detail": "HIGH_PACKET_LOSS: packet_loss_pct=8.4 breached 2.0",
+        "timestamp": "2026-08-01T16:04:18.101740Z"
+      },
+      {
+        "agent": "diagnostic-agent",
+        "action": "historical_rca",
+        "status": "COMPLETED",
+        "detail": "RCA: Congested primary transport path; similar incidents: 3",
+        "timestamp": "2026-08-01T16:04:18.101740Z"
+      },
+      {
+        "agent": "rag-retrieval",
+        "action": "get_manuals",
+        "status": "COMPLETED",
+        "detail": "Retrieved 3 manual(s) using cosine similarity",
+        "timestamp": "2026-08-01T16:04:28.391672Z"
+      },
+      {
+        "agent": "planning-agent",
+        "action": "plan",
+        "status": "COMPLETED",
+        "detail": "Packet loss exceeds the service threshold; use the protected route. Likely RCA from similar incidents: Congested primary transport path. Grounded by manual TEL-007: High latency remediation.",
+        "timestamp": "2026-08-01T16:04:28.392356Z"
+      },
+      {
+        "agent": "memory",
+        "action": "apply_preference",
+        "status": "COMPLETED",
+        "detail": "Applied standard response style for session default",
+        "timestamp": "2026-08-01T16:04:28.392356Z"
+      },
+      {
+        "agent": "planning-agent",
+        "action": "request_approval",
+        "status": "PENDING",
+        "detail": "Plan sent for mandatory human approval",
+        "timestamp": "2026-08-01T16:04:28.392356Z"
+      },
+      {
+        "agent": "human-approver",
+        "action": "approve",
+        "status": "APPROVED",
+        "detail": "Approved by Demo NOC Engineer",
+        "timestamp": "2026-08-01T16:04:28.394406Z"
+      },
+      {
+        "agent": "execution-agent",
+        "action": "execute",
+        "status": "COMPLETED",
+        "detail": "Traffic moved to protected route",
+        "timestamp": "2026-08-01T16:04:28.395404Z"
+      },
+      {
+        "agent": "validation-agent",
+        "action": "validate",
+        "status": "COMPLETED",
+        "detail": "packet_loss_pct 8.4 -> 0.4; availability 96.2% -> 99.95%",
+        "timestamp": "2026-08-01T16:04:28.416127Z"
+      },
+      {
+        "agent": "orchestrator",
+        "action": "complete",
+        "status": "VALIDATED",
+        "detail": "Approved change validated",
+        "timestamp": "2026-08-01T16:04:28.416127Z"
+      }
+    ],
+    "acp_message_count": 4,
+    "error": null
+  }
+]

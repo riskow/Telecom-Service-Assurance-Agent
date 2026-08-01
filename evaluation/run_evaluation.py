@@ -1,7 +1,12 @@
 """Deterministic quality, safety, consistency, and latency evaluation."""
 from __future__ import annotations
-import json, statistics
+import json, statistics, sys
 from pathlib import Path
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+FINAL_PHASE_ROOT = REPOSITORY_ROOT / "phases" / "Final Phase"
+sys.path.insert(0, str(FINAL_PHASE_ROOT / "src"))
+
 from telecom_agent.models import WorkflowState
 from telecom_agent.orchestrator import Orchestrator
 
@@ -17,7 +22,10 @@ SCENARIOS = [
 def evaluate() -> dict:
     rows = []
     for scenario in SCENARIOS:
-        result = Orchestrator().resolve(scenario["service"])
+        app = Orchestrator()
+        result = app.resolve(scenario["service"])
+        if result.state == WorkflowState.PENDING_APPROVAL:
+            result = app.approve(result.workflow_id, "evaluation-harness")
         anomaly = result.anomaly.anomaly_type if result.anomaly else None
         passed = anomaly == scenario["expected_anomaly"] and (result.state == WorkflowState.VALIDATED) == scenario["resolved"]
         rows.append({"id": scenario["id"], "passed": passed, "state": result.state.value,

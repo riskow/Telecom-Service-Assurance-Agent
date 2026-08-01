@@ -3,7 +3,7 @@
 import json
 from types import SimpleNamespace
 
-from compare_prompts import TEST_CASES, run_comparison
+from compare_prompts import TEST_CASES, offline_comparison, run_comparison
 from prompt_variants import PROMPT_VARIANTS
 
 
@@ -23,3 +23,10 @@ def test_same_cases_are_used_for_each_prompt():
     assert all(row["status"] == "completed" for row in rows)
     assert {row["test"] for row in rows} == {case["id"] for case in cases}
 
+
+def test_offline_evidence_has_output_and_comparison_for_all_nine_rows():
+    cases = json.loads(TEST_CASES.read_text(encoding="utf-8"))
+    rows = offline_comparison(cases)
+    assert len(rows) == 9
+    assert all(row["output"] and row["what_improved_or_worsened"] for row in rows)
+    assert {row["prompt"] for row in rows} == set(PROMPT_VARIANTS)

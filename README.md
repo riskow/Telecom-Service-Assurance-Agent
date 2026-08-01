@@ -1,6 +1,6 @@
 # Telecom AI Agent Framework
 
-A cloud-native POC for autonomous network management through cooperating agents that detect, diagnose, plan, execute, and validate telecom remediation.
+A cloud-native POC for cooperating agents that detect, diagnose, and plan telecom remediation, with mandatory human approval before execution and validation.
 
 ## Problem
 
@@ -10,13 +10,13 @@ Traditional operations require an engineer to monitor, diagnose, plan, change, a
 
 ```text
 Telemetry -> Diagnostic Agent -> MCP context -> ACP notification
-          -> Planning Agent -> Execution Agent -> Validation Agent
+          -> Planning Agent -> Human Approval -> Execution Agent -> Validation Agent
           -> resolved state or bounded failure
 ```
 
 - **Diagnostic Agent** monitors telemetry and detects threshold violations.
 - **Planning Agent** selects an approved remediation plan.
-- **Execution Agent** applies allow-listed changes to an isolated network twin.
+- **Execution Agent** applies allow-listed changes to an isolated network twin only after verifying an approved human authorization record.
 - **Validation Agent** compares before/after telemetry and confirms recovery.
 - **Orchestrator** registers agents, sequences tasks, records events, and handles failures.
 - **MCP** stores shared headers, metadata, telemetry, plans, and results.

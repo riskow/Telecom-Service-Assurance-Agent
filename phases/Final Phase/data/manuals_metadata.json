@@ -1,0 +1,115 @@
+{
+  "embedding_model": "text-embedding-3-small",
+  "similarity": "cosine",
+  "dimension": 1536,
+  "manuals": [
+    {
+      "id": "TEL-001",
+      "title": "5G transport degradation",
+      "text": "Packet loss above 2 percent with latency above 60 milliseconds and an active transport alarm indicates transport-path degradation. Collect alarm IDs and KPI evidence, then escalate to Transport NOC.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-002",
+      "title": "5G core compute saturation",
+      "text": "CPU utilisation above 85 percent for fifteen minutes on a 5G core node can indicate compute saturation. Record the node ID and capacity graph, then escalate to the Core Platform Team.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-003",
+      "title": "RAN cell outage",
+      "text": "Repeated cell-down alarms affecting several enterprise services should be correlated by cell ID and timestamp. Escalate confirmed radio access faults to RAN Operations.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-004",
+      "title": "Fibre backhaul failure",
+      "text": "Loss of signal on the aggregation link with multiple downstream sites unreachable suggests a fibre or backhaul failure. Attach topology and alarm evidence for the Transport NOC.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-005",
+      "title": "DNS resolution incident",
+      "text": "Successful IP connectivity with repeated DNS lookup failures indicates a resolver or DNS-path issue. Capture resolver addresses, failure timestamps and affected service IDs before escalation.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-006",
+      "title": "Site power warning",
+      "text": "Concurrent mains-failure and battery-discharge alarms at a telecom site indicate a power event. Confirm site ID and battery runtime, then notify Field Operations without issuing remote power commands.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-007",
+      "title": "High latency remediation",
+      "text": "Latency above 120 milliseconds may indicate path congestion or an overloaded forwarding queue. Compare route, packet loss and queue utilisation, use an approved alternate path, and verify latency after change.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-008",
+      "title": "Service availability degradation",
+      "text": "Availability below 99 percent requires correlation with transport, compute and site alarms. Restore only through an approved change and validate availability against the service objective.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-009",
+      "title": "Excessive network jitter",
+      "text": "Jitter above 30 milliseconds can affect voice and real-time traffic. Inspect queue scheduling and path stability, then validate jitter and packet loss after remediation.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-010",
+      "title": "Link flapping",
+      "text": "More than five link transitions per hour suggests an unstable interface, optic or peer. Collect interface counters and timestamps before applying an approved stabilization plan.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-011",
+      "title": "DNS failure rate",
+      "text": "DNS failures above 5 percent may indicate an unhealthy resolver pool or reachability problem. Check resolver health, query failures and routing before moving traffic to a healthy resolver.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-012",
+      "title": "Authentication failure rate",
+      "text": "Authentication failures above 5 percent may result from identity-service saturation, certificate expiry or configuration drift. Correlate error codes and recent changes and never reset credentials automatically.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-013",
+      "title": "Voice call drop rate",
+      "text": "Call drops above 3 percent require correlation with radio signal, handover and transport KPIs. Apply only approved parameter changes and verify the call-drop KPI afterward.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-014",
+      "title": "RAN signal degradation",
+      "text": "RSRP below -110 dBm suggests coverage loss, interference or antenna degradation. Review neighbouring cells and alarms and route physical faults to RAN field operations.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-015",
+      "title": "Interface error burst",
+      "text": "More than 50 interface errors per minute suggests a bad optic, cable, duplex mismatch or congestion. Preserve counters and topology evidence before remediation.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-016",
+      "title": "Queue congestion",
+      "text": "Queue utilisation above 85 percent can cause latency, jitter and loss. Confirm sustained demand and QoS policy before applying an approved capacity or traffic adjustment.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-017",
+      "title": "Low site battery",
+      "text": "Battery below 20 percent during a power event requires urgent Field Operations escalation. Do not issue remote electrical commands; record remaining runtime and affected services.",
+      "source": "dummy_knowledge.txt"
+    },
+    {
+      "id": "TEL-018",
+      "title": "BGP session instability",
+      "text": "Repeated BGP session drops may indicate peer reachability, timer, policy or transport faults. Capture peer state and route changes before an approved routing remediation.",
+      "source": "dummy_knowledge.txt"
+    }
+  ]
+}

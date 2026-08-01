@@ -366,7 +366,7 @@ def create_document():
     caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
     document.add_paragraph(
         "The production adapter uses the OpenAI Responses API. OPENAI_API_KEY, the optional "
-        "OPENAI_API_BASE, OPENAI_MODEL, and LLM_PROVIDER are read from the environment. "
+        "OPENAI_API_KEY and OPENAI_MODEL are read from the environment. "
         "When generation is disabled, the deterministic RCA summary remains available."
     )
 
@@ -448,7 +448,7 @@ def create_document():
         "prompt_test_cases.json - common request/evidence set",
         "compare_prompts.py - provider runner with per-row error capture",
         "Final Phase/src/telecom_agent/llm.py - production adapter",
-        "Final Phase/evaluation/prompt_comparison.md - selection record",
+        "evaluation/prompt_comparison.md - selection record",
     ):
         document.add_paragraph(item, style="List Bullet")
     document.save(OUTPUT)

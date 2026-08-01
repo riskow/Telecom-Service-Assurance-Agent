@@ -6,19 +6,21 @@ from collections.abc import Callable
 import faiss
 import numpy as np
 from openai import OpenAI
+from dotenv import load_dotenv
 
 MODEL = "text-embedding-3-small"
 ROOT = Path(__file__).resolve().parents[2]
 INDEX_PATH = ROOT / "data" / "manuals.faiss"
 METADATA_PATH = ROOT / "data" / "manuals_metadata.json"
 MANUALS_PATH = ROOT / "data" / "dummy_knowledge.txt"
+load_dotenv(ROOT / ".env")
 Embedder = Callable[[list[str]], np.ndarray]
 
 
 def _embed(texts: list[str]) -> np.ndarray:
     key=os.getenv("OPENAI_API_KEY")
     if not key: raise RuntimeError("OPENAI_API_KEY is required for get_manuals.")
-    client=OpenAI(api_key=key,base_url=os.getenv("OPENAI_API_BASE") or None)
+    client=OpenAI(api_key=key)
     response=client.embeddings.create(model=MODEL,input=texts)
     vectors=np.asarray([item.embedding for item in response.data],dtype="float32")
     faiss.normalize_L2(vectors); return vectors
@@ -46,13 +48,22 @@ def ingest_manuals(embedder: Embedder=_embed)->dict:
 
 def get_manuals(query: str,top_k:int=3,min_score:float=0.2,embedder: Embedder=_embed)->list[dict]:
     """Return manuals ranked by cosine similarity."""
-    if not INDEX_PATH.exists() or not METADATA_PATH.exists(): return []
-    index=faiss.read_index(str(INDEX_PATH)); metadata=json.loads(METADATA_PATH.read_text(encoding="utf-8"))
-    vector=embedder([query]); faiss.normalize_L2(vector)
-    if vector.shape[1]!=index.d: raise ValueError("Manual index dimension mismatch; rebuild the index.")
-    scores,positions=index.search(vector,min(top_k,index.ntotal)); output=[]
-    for score,position in zip(scores[0],positions[0]):
-        if position>=0 and float(score)>=min_score:
-            output.append({**metadata["manuals"][int(position)],"score":float(score),"similarity":"cosine",
-                           "embedding_model":metadata["embedding_model"]})
-    return output
+    try:
+        if not INDEX_PATH.exists() or not METADATA_PATH.exists(): raise FileNotFoundError
+        index=faiss.read_index(str(INDEX_PATH)); metadata=json.loads(METADATA_PATH.read_text(encoding="utf-8"))
+        vector=embedder([query]); faiss.normalize_L2(vector)
+        if vector.shape[1]!=index.d: raise ValueError("Manual index dimension mismatch; rebuild the index.")
+        scores,positions=index.search(vector,min(top_k,index.ntotal)); output=[]
+        for score,position in zip(scores[0],positions[0]):
+            if position>=0 and float(score)>=min_score:
+                output.append({**metadata["manuals"][int(position)],"score":float(score),"similarity":"cosine",
+                               "embedding_model":metadata["embedding_model"]})
+        return output
+    except Exception:
+        query_terms=set(re.findall(r"[a-z0-9]+",query.lower())); ranked=[]
+        for manual in _manuals():
+            terms=set(re.findall(r"[a-z0-9]+",f"{manual['title']} {manual['text']}".lower()))
+            score=len(query_terms & terms)/max(1,len(query_terms))
+            if score: ranked.append((score,manual))
+        return [{**manual,"score":round(score,3),"similarity":"keyword-fallback",
+                 "embedding_model":MODEL} for score,manual in sorted(ranked,key=lambda x:x[0],reverse=True)[:top_k]]

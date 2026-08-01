@@ -1,0 +1,31 @@
+.metrics-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.approval-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+.approval-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  border-radius: 11px;
+  padding: 18px;
+}
+
+.approval-card h3 { margin: 0 0 5px; }
+.approval-card dl { display: grid; grid-template-columns: 110px 1fr; gap: 7px; margin: 15px 0; }
+.approval-card dt { color: var(--muted); }
+.approval-card dd { margin: 0; }
+.approval-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.button.reject { background: #402529; border-color: #77444b; }
+.approval-identity { max-width: 520px; }
+.approval-identity label { display: block; color: var(--muted); margin-bottom: 5px; }
+.approval-identity input { width: 100%; }
+
+@media (max-width: 760px) {
+  .approval-grid { grid-template-columns: 1fr; }
+}

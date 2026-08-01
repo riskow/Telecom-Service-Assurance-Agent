@@ -3,7 +3,7 @@ from __future__ import annotations
 import json, sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent / "Final Phase"
+ROOT = Path(__file__).resolve().parent.parent / "phases" / "Final Phase"
 sys.path.insert(0, str(ROOT / "src"))
 from telecom_agent.orchestrator import Orchestrator  # noqa: E402
 
@@ -16,6 +16,8 @@ def run_demo() -> list[dict]:
         if number == 5:
             framework.network.reset()
         result = framework.resolve(service_id)
+        if result.state.value == "PENDING_APPROVAL":
+            result = framework.approve(result.workflow_id, "Demo NOC Engineer", "Approved for POC demonstration")
         rows.append({"interaction": number, "service_id": service_id, "state": result.state.value,
                      "anomaly": result.anomaly.model_dump(mode="json") if result.anomaly else None,
                      "plan": result.plan.model_dump(mode="json") if result.plan else None,

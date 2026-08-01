@@ -9,6 +9,8 @@ logs/
 *.log
 data/memory.json
 phases/Final Phase/data/memory.json
+phases/Final Phase/data/operator_memory.json
+phases/Final Phase/data/learned_rca.json
 .DS_Store
 Thumbs.db
 ~$*.docx

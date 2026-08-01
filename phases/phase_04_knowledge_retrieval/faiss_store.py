@@ -6,16 +6,19 @@ from collections.abc import Callable
 import faiss
 import numpy as np
 from openai import OpenAI
+from dotenv import load_dotenv
 
 EMBEDDING_MODEL = "text-embedding-3-small"
 Embedder = Callable[[list[str]], np.ndarray]
+PHASE_DIR = Path(__file__).resolve().parent
+load_dotenv(PHASE_DIR.parent / "Final Phase" / ".env")
 
 
 def openai_embeddings(texts: list[str]) -> np.ndarray:
     api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
         raise RuntimeError("OPENAI_API_KEY is required for manual ingestion and retrieval.")
-    client = OpenAI(api_key=api_key, base_url=os.getenv("OPENAI_API_BASE") or None)
+    client = OpenAI(api_key=api_key)
     response = client.embeddings.create(model=EMBEDDING_MODEL, input=texts)
     vectors = np.asarray([item.embedding for item in response.data], dtype="float32")
     faiss.normalize_L2(vectors)

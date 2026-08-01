@@ -31,3 +31,75 @@ Successful IP connectivity with repeated DNS lookup failures indicates a resolve
 ID: TEL-006
 Title: Site power warning
 Concurrent mains-failure and battery-discharge alarms at a telecom site indicate a power event. Confirm site ID and battery runtime, then notify Field Operations without issuing remote power commands.
+
+---
+
+ID: TEL-007
+Title: High latency remediation
+Latency above 120 milliseconds may indicate path congestion or an overloaded forwarding queue. Compare route, packet loss and queue utilisation, use an approved alternate path, and verify latency after change.
+
+---
+
+ID: TEL-008
+Title: Service availability degradation
+Availability below 99 percent requires correlation with transport, compute and site alarms. Restore only through an approved change and validate availability against the service objective.
+
+---
+
+ID: TEL-009
+Title: Excessive network jitter
+Jitter above 30 milliseconds can affect voice and real-time traffic. Inspect queue scheduling and path stability, then validate jitter and packet loss after remediation.
+
+---
+
+ID: TEL-010
+Title: Link flapping
+More than five link transitions per hour suggests an unstable interface, optic or peer. Collect interface counters and timestamps before applying an approved stabilization plan.
+
+---
+
+ID: TEL-011
+Title: DNS failure rate
+DNS failures above 5 percent may indicate an unhealthy resolver pool or reachability problem. Check resolver health, query failures and routing before moving traffic to a healthy resolver.
+
+---
+
+ID: TEL-012
+Title: Authentication failure rate
+Authentication failures above 5 percent may result from identity-service saturation, certificate expiry or configuration drift. Correlate error codes and recent changes and never reset credentials automatically.
+
+---
+
+ID: TEL-013
+Title: Voice call drop rate
+Call drops above 3 percent require correlation with radio signal, handover and transport KPIs. Apply only approved parameter changes and verify the call-drop KPI afterward.
+
+---
+
+ID: TEL-014
+Title: RAN signal degradation
+RSRP below -110 dBm suggests coverage loss, interference or antenna degradation. Review neighbouring cells and alarms and route physical faults to RAN field operations.
+
+---
+
+ID: TEL-015
+Title: Interface error burst
+More than 50 interface errors per minute suggests a bad optic, cable, duplex mismatch or congestion. Preserve counters and topology evidence before remediation.
+
+---
+
+ID: TEL-016
+Title: Queue congestion
+Queue utilisation above 85 percent can cause latency, jitter and loss. Confirm sustained demand and QoS policy before applying an approved capacity or traffic adjustment.
+
+---
+
+ID: TEL-017
+Title: Low site battery
+Battery below 20 percent during a power event requires urgent Field Operations escalation. Do not issue remote electrical commands; record remaining runtime and affected services.
+
+---
+
+ID: TEL-018
+Title: BGP session instability
+Repeated BGP session drops may indicate peer reachability, timer, policy or transport faults. Capture peer state and route changes before an approved routing remediation.
