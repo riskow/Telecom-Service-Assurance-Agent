@@ -1,6 +1,12 @@
-# Telecom AI Agent Framework
+# [Telecom-Service-Assurance-Agent]
 
 A cloud-native POC for cooperating agents that detect, diagnose, and plan telecom remediation, with mandatory human approval before execution and validation.
+
+## Autonomous network operation
+
+![Human-gated autonomous network operation](final_deliverables/assets/current_workflow.png)
+
+![Multi-agent telecom assurance architecture](final_deliverables/assets/engineering_architecture.png)
 
 ## Problem
 
