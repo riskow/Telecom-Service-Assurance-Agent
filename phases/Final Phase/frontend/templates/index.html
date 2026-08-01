@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Autonomous telecom network operations dashboard">
+  <meta property="og:image" content="/static/images/agentic.png">
+  <title>Telecom AI Agent Framework</title>
+  <link rel="icon" href="/static/images/network-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css?v=20260801-2">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="/static/js/dashboard.js?v=20260801-2" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="identity" href="#dashboard"><img src="/static/images/network-mark.svg" alt=""><span>Telecom <b>AI</b></span></a>
+    <nav aria-label="Primary navigation">
+      <button class="nav-link active" data-section="dashboard">Overview</button>
+      <button class="nav-link" data-section="agents">Agents</button>
+      <button class="nav-link" data-section="workflows">Workflows</button>
+      <button class="nav-link" data-section="telemetry">Telemetry</button>
+    </nav>
+    <div class="system-state"><span class="status-dot"></span><div><strong>Framework online</strong><small>Simulated network twin</small></div></div>
+  </aside>
+
+  <div class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">AUTONOMOUS NETWORK OPERATIONS</p><h1 id="pageTitle">Operations overview</h1></div>
+      <div class="top-actions"><span id="lastUpdated">Waiting for data</span><button id="refreshButton" class="button secondary">Refresh</button></div>
+    </header>
+
+    <main>
+      <section id="dashboard" class="section active">
+        <div class="metrics-grid">
+          <article class="metric-card"><span>Services monitored</span><strong id="servicesCount">—</strong><small>Network inventory</small></article>
+          <article class="metric-card"><span>Active anomalies</span><strong id="anomaliesCount">—</strong><small>Threshold violations</small></article>
+          <article class="metric-card"><span>Agents online</span><strong id="agentsCount">4</strong><small>All specialized roles</small></article>
+          <article class="metric-card"><span>Resolved workflows</span><strong id="resolvedCount">0</strong><small>Current API session</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel span-2"><div class="panel-heading"><div><p class="eyebrow">AUTONOMOUS CONTROL LOOP</p><h2>Resolve a network anomaly</h2></div><span class="safe-badge">SIMULATED EXECUTION</span></div>
+            <div class="resolver"><label for="serviceSelect">Target service</label><select id="serviceSelect"></select><button id="resolveButton" class="button primary">Detect and resolve</button></div>
+            <div class="workflow-path"><span>Detect</span><i>→</i><span>Share context</span><i>→</i><span>Plan</span><i>→</i><span>Execute</span><i>→</i><span>Validate</span></div>
+            <div id="workflowResult" class="result empty">Select a service to begin an autonomous workflow.</div>
+          </article>
+          <article class="panel"><div class="panel-heading"><h2>Service health</h2></div><div class="chart-wrap"><canvas id="serviceHealthChart"></canvas></div></article>
+          <article class="panel span-3"><div class="panel-heading"><h2>Recent agent events</h2></div><div id="eventsContainer" class="events"><div class="empty">No workflow events yet.</div></div></article>
+        </div>
+      </section>
+
+      <section id="agents" class="section">
+        <div class="section-intro"><div><p class="eyebrow">SPECIALIZED AGENTS</p><h2>Agent lifecycle and responsibility</h2></div></div>
+        <div id="agentCards" class="agent-grid"></div>
+        <article class="panel"><h2>Cooperation model</h2><div class="architecture"><span>Diagnostic Agent</span><i>ACP →</i><span>Planning Agent</span><i>ACP →</i><span>Execution Agent</span><i>ACP →</i><span>Validation Agent</span></div><p class="note">The Orchestrator sequences every task. MCP preserves shared telemetry, manuals, plans, execution records, and validation results.</p></article>
+      </section>
+
+      <section id="workflows" class="section">
+        <div class="section-intro"><div><p class="eyebrow">AUDITABLE AUTOMATION</p><h2>Workflow history</h2></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Workflow</th><th>Service</th><th>State</th><th>Anomaly</th><th>Latency</th><th>ACP messages</th></tr></thead><tbody id="workflowsBody"></tbody></table></div>
+      </section>
+
+      <section id="telemetry" class="section">
+        <div class="section-intro"><div><p class="eyebrow">NETWORK DIGITAL TWIN</p><h2>Live service telemetry</h2></div></div>
+        <div class="content-grid"><article class="panel span-2"><h2>Latency by service</h2><div class="chart-wrap wide"><canvas id="latencyChart"></canvas></div></article><article class="panel"><h2>Packet loss</h2><div class="chart-wrap"><canvas id="packetLossChart"></canvas></div></article></div>
+        <div class="table-wrap"><table><thead><tr><th>Service</th><th>Route</th><th>Packet loss</th><th>Latency</th><th>CPU</th><th>Availability</th><th>State</th></tr></thead><tbody id="telemetryBody"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

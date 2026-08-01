@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telecom-phase8-deployment"
+version = "1.0.0"
+description = "Local deployment demonstration for the Telecom Service Assurance Agent"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+telecom-phase8 = "deployment_agent.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["deployment_agent*"]

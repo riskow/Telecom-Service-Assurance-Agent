@@ -1,0 +1,32 @@
+{
+  "ENT-5G-001": {
+    "path": [
+      "gNB-BLR-14",
+      "PE-BLR-07",
+      "UPF-BLR-02"
+    ],
+    "dependencies": [
+      "Transport-BLR-West"
+    ]
+  },
+  "ENT-5G-002": {
+    "path": [
+      "gNB-MUM-03",
+      "PE-MUM-02",
+      "UPF-MUM-01"
+    ],
+    "dependencies": [
+      "Transport-MUM-Core"
+    ]
+  },
+  "ENT-5G-003": {
+    "path": [
+      "gNB-DEL-21",
+      "PE-DEL-04",
+      "AMF-DEL-01"
+    ],
+    "dependencies": [
+      "5GC-DEL-Cluster-B"
+    ]
+  }
+}

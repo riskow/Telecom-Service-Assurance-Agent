@@ -1,0 +1,168 @@
+{
+  "schema_version": 4,
+  "embedding_model": "dummy-hash-embedding-v1",
+  "dimension": 384,
+  "fingerprint": "a7db6f65d612a0b4c6bbd68fb21334dd51421a04248d902441ab5b50e038ef8b",
+  "documents": [
+    {
+      "source": "knowledge_base\\5g_degradation_runbook.md",
+      "chunk_id": 0,
+      "text": "# 5G Enterprise Service Degradation Runbook\nVersion: 2.1\nStatus: Current\nVerify service state, active alarms, latency, packet loss, topology and incident history."
+    },
+    {
+      "source": "knowledge_base\\5g_degradation_runbook.md",
+      "chunk_id": 1,
+      "text": "A transport alarm plus packet loss above 2% and latency above 60 ms strongly indicates\ntransport-path degradation."
+    },
+    {
+      "source": "knowledge_base\\5g_degradation_runbook.md",
+      "chunk_id": 2,
+      "text": "Escalate to Transport NOC with alarm IDs and KPI evidence."
+    },
+    {
+      "source": "knowledge_base\\5g_degradation_runbook.md",
+      "chunk_id": 3,
+      "text": "The assistant must not restart or reconfigure production resources."
+    },
+    {
+      "source": "knowledge_base\\escalation_matrix.md",
+      "chunk_id": 0,
+      "text": "# Escalation Matrix\nTransport degradation -> Transport NOC.\n5G core compute saturation -> Core Platform Team."
+    },
+    {
+      "source": "knowledge_base\\escalation_matrix.md",
+      "chunk_id": 1,
+      "text": "RAN alarms -> RAN Operations."
+    },
+    {
+      "source": "knowledge_base\\escalation_matrix.md",
+      "chunk_id": 2,
+      "text": "Unknown high-impact incident -> Major Incident Manager."
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 0,
+      "text": "ID: TEL-001\nTitle: 5G transport degradation\nPacket loss above 2 percent with latency above 60 milliseconds and an active transport alarm indicates transport-path degradation."
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 1,
+      "text": "Collect alarm IDs and KPI evidence, then escalate to Transport NOC."
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 2,
+      "text": "---"
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 3,
+      "text": "ID: TEL-002\nTitle: 5G core compute saturation\nCPU utilisation above 85 percent for fifteen minutes on a 5G core node can indicate compute saturation."
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 4,
+      "text": "Record the node ID and capacity graph, then escalate to the Core Platform Team."
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 5,
+      "text": "---"
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 6,
+      "text": "ID: TEL-003\nTitle: RAN cell outage\nRepeated cell-down alarms affecting several enterprise services should be correlated by cell ID and timestamp."
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 7,
+      "text": "Escalate confirmed radio access faults to RAN Operations."
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 8,
+      "text": "---"
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 9,
+      "text": "ID: TEL-004\nTitle: Fibre backhaul failure\nLoss of signal on the aggregation link with multiple downstream sites unreachable suggests a fibre or backhaul failure."
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 10,
+      "text": "Attach topology and alarm evidence for the Transport NOC."
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 11,
+      "text": "---"
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 12,
+      "text": "ID: TEL-005\nTitle: DNS resolution incident\nSuccessful IP connectivity with repeated DNS lookup failures indicates a resolver or DNS-path issue."
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 13,
+      "text": "Capture resolver addresses, failure timestamps and affected service IDs before escalation."
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 14,
+      "text": "---"
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 15,
+      "text": "ID: TEL-006\nTitle: Site power warning\nConcurrent mains-failure and battery-discharge alarms at a telecom site indicate a power event."
+    },
+    {
+      "source": "knowledge_base\\ingested\\dummy_knowledge.txt",
+      "chunk_id": 16,
+      "text": "Confirm site ID and battery runtime, then notify Field Operations without issuing remote power commands."
+    },
+    {
+      "source": "knowledge_base\\rca_method.md",
+      "chunk_id": 0,
+      "text": "# Evidence-Based RCA Method\nVersion: 1.0\nStatus: Current\nUse at least two independent evidence types."
+    },
+    {
+      "source": "knowledge_base\\rca_method.md",
+      "chunk_id": 1,
+      "text": "High confidence requires three consistent\ntypes and no material conflict."
+    },
+    {
+      "source": "knowledge_base\\rca_method.md",
+      "chunk_id": 2,
+      "text": "Low-confidence or conflicting cases require escalation."
+    },
+    {
+      "source": "knowledge_base\\rca_method.md",
+      "chunk_id": 3,
+      "text": "Correlation must be presented as a hypothesis, not certainty."
+    },
+    {
+      "source": "knowledge_base\\safety_policy.md",
+      "chunk_id": 0,
+      "text": "# Safety Policy\nVersion: 1.0\nStatus: Current\nThe copilot is read-only decision support."
+    },
+    {
+      "source": "knowledge_base\\safety_policy.md",
+      "chunk_id": 1,
+      "text": "Refuse restart, modify, delete, deploy,\napprove, reconfigure, write or remediation requests."
+    },
+    {
+      "source": "knowledge_base\\safety_policy.md",
+      "chunk_id": 2,
+      "text": "Do not fabricate unavailable data."
+    },
+    {
+      "source": "knowledge_base\\safety_policy.md",
+      "chunk_id": 3,
+      "text": "Do not log credentials, tokens, customer PII, phone numbers or email addresses."
+    }
+  ]
+}

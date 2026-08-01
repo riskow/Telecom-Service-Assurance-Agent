@@ -1,0 +1,18 @@
+{
+  "failures": [
+    {
+      "id": "Q08",
+      "category": "service_alias",
+      "failed_checks": [
+        "outcome_correct",
+        "service_id_correct",
+        "cause_correct",
+        "required_terms_present"
+      ],
+      "root_cause": "Identifier resolution accepts formal service IDs only; there is no alias, inventory or topology lookup for 'Chennai VIP circuit'.",
+      "impact": "The NOC engineer must supply a formal ID, increasing investigation time.",
+      "corrective_action": "Add an approved alias-to-service inventory lookup with ambiguity handling.",
+      "verification_criterion": "Q08 resolves to ENT-5G-001 when the alias is unique and requests clarification when more than one service matches."
+    }
+  ]
+}

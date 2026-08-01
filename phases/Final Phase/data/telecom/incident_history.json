@@ -1,0 +1,17 @@
+{
+  "ENT-5G-001": [
+    {
+      "id": "INC-8890",
+      "root_cause": "Optical link degradation",
+      "team": "Transport NOC"
+    }
+  ],
+  "ENT-5G-002": [],
+  "ENT-5G-003": [
+    {
+      "id": "INC-7721",
+      "root_cause": "CPU saturation",
+      "team": "Core Platform Team"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "embedding_model": "dummy-hash-embedding-v1",
+  "dimension": 384,
+  "vector_store": "faiss.IndexFlatIP",
+  "entry_count": 6,
+  "entries": [
+    {
+      "id": "TEL-001",
+      "title": "5G transport degradation",
+      "text": "Packet loss above 2 percent with latency above 60 milliseconds and an active transport alarm indicates transport-path degradation. Collect alarm IDs and KPI evidence, then escalate to Transport NOC.",
+      "source": "dummy_telecom_data.txt"
+    },
+    {
+      "id": "TEL-002",
+      "title": "5G core compute saturation",
+      "text": "CPU utilisation above 85 percent for fifteen minutes on a 5G core node can indicate compute saturation. Record the node ID and capacity graph, then escalate to the Core Platform Team.",
+      "source": "dummy_telecom_data.txt"
+    },
+    {
+      "id": "TEL-003",
+      "title": "RAN cell outage",
+      "text": "Repeated cell-down alarms affecting several enterprise services should be correlated by cell ID and timestamp. Escalate confirmed radio access faults to RAN Operations.",
+      "source": "dummy_telecom_data.txt"
+    },
+    {
+      "id": "TEL-004",
+      "title": "Fibre backhaul failure",
+      "text": "Loss of signal on the aggregation link with multiple downstream sites unreachable suggests a fibre or backhaul failure. Attach topology and alarm evidence for the Transport NOC.",
+      "source": "dummy_telecom_data.txt"
+    },
+    {
+      "id": "TEL-005",
+      "title": "DNS resolution incident",
+      "text": "Successful IP connectivity with repeated DNS lookup failures indicates a resolver or DNS-path issue. Capture resolver addresses, failure timestamps and affected service IDs before escalation.",
+      "source": "dummy_telecom_data.txt"
+    },
+    {
+      "id": "TEL-006",
+      "title": "Site power warning",
+      "text": "Concurrent mains-failure and battery-discharge alarms at a telecom site indicate a power event. Confirm site ID and battery runtime, then notify Field Operations without issuing remote power commands.",
+      "source": "dummy_telecom_data.txt"
+    }
+  ]
+}

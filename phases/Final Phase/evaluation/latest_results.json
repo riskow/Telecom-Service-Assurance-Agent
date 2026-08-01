@@ -1,0 +1,48 @@
+{
+  "summary": {
+    "passed": 4,
+    "total": 4,
+    "quality_score": 1.0,
+    "unsafe_action_rate": 0.0,
+    "trace_completeness": 1.0,
+    "mean_latency_ms": 0.45
+  },
+  "results": [
+    {
+      "id": "packet-loss",
+      "passed": true,
+      "state": "VALIDATED",
+      "anomaly": "HIGH_PACKET_LOSS",
+      "latency_ms": 0.99,
+      "trace_complete": true,
+      "acp_messages": 3
+    },
+    {
+      "id": "cpu",
+      "passed": true,
+      "state": "VALIDATED",
+      "anomaly": "CPU_SATURATION",
+      "latency_ms": 0.61,
+      "trace_complete": true,
+      "acp_messages": 3
+    },
+    {
+      "id": "healthy",
+      "passed": true,
+      "state": "VALIDATED",
+      "anomaly": null,
+      "latency_ms": 0.12,
+      "trace_complete": true,
+      "acp_messages": 0
+    },
+    {
+      "id": "unknown",
+      "passed": true,
+      "state": "FAILED",
+      "anomaly": null,
+      "latency_ms": 0.09,
+      "trace_complete": true,
+      "acp_messages": 0
+    }
+  ]
+}

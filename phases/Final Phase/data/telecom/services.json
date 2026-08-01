@@ -1,0 +1,17 @@
+{
+  "ENT-5G-001": {
+    "status": "DEGRADED",
+    "severity": "HIGH",
+    "region": "Bengaluru"
+  },
+  "ENT-5G-002": {
+    "status": "UP",
+    "severity": "NONE",
+    "region": "Mumbai"
+  },
+  "ENT-5G-003": {
+    "status": "DEGRADED",
+    "severity": "MEDIUM",
+    "region": "Delhi"
+  }
+}

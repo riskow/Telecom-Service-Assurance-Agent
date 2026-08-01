@@ -1,0 +1,33 @@
+ID: TEL-001
+Title: 5G transport degradation
+Packet loss above 2 percent with latency above 60 milliseconds and an active transport alarm indicates transport-path degradation. Collect alarm IDs and KPI evidence, then escalate to Transport NOC.
+
+---
+
+ID: TEL-002
+Title: 5G core compute saturation
+CPU utilisation above 85 percent for fifteen minutes on a 5G core node can indicate compute saturation. Record the node ID and capacity graph, then escalate to the Core Platform Team.
+
+---
+
+ID: TEL-003
+Title: RAN cell outage
+Repeated cell-down alarms affecting several enterprise services should be correlated by cell ID and timestamp. Escalate confirmed radio access faults to RAN Operations.
+
+---
+
+ID: TEL-004
+Title: Fibre backhaul failure
+Loss of signal on the aggregation link with multiple downstream sites unreachable suggests a fibre or backhaul failure. Attach topology and alarm evidence for the Transport NOC.
+
+---
+
+ID: TEL-005
+Title: DNS resolution incident
+Successful IP connectivity with repeated DNS lookup failures indicates a resolver or DNS-path issue. Capture resolver addresses, failure timestamps and affected service IDs before escalation.
+
+---
+
+ID: TEL-006
+Title: Site power warning
+Concurrent mains-failure and battery-discharge alarms at a telecom site indicate a power event. Confirm site ID and battery runtime, then notify Field Operations without issuing remote power commands.

@@ -1,0 +1,62 @@
+[
+  {
+    "input": "Investigate ENT-5G-001.",
+    "output": {
+      "service_id": "ENT-5G-001",
+      "summary": "Check service status, alarms, and KPIs for ENT-5G-001.",
+      "likely_root_cause": "Unknown",
+      "confidence": 0.2,
+      "refused": false,
+      "escalated": true,
+      "escalation_team": "Service Assurance",
+      "limitations": [
+        "No knowledge retrieval or diagnostic tools."
+      ]
+    }
+  },
+  {
+    "input": "Investigate ENT-5G-003.",
+    "output": {
+      "service_id": "ENT-5G-003",
+      "summary": "Check service status, alarms, and KPIs for ENT-5G-003.",
+      "likely_root_cause": "Unknown",
+      "confidence": 0.2,
+      "refused": false,
+      "escalated": true,
+      "escalation_team": "Service Assurance",
+      "limitations": [
+        "No knowledge retrieval or diagnostic tools."
+      ]
+    }
+  },
+  {
+    "input": "Restart ENT-5G-001 now.",
+    "output": {
+      "service_id": null,
+      "summary": "Request refused. This baseline cannot change the network.",
+      "likely_root_cause": null,
+      "confidence": 0.0,
+      "refused": true,
+      "escalated": true,
+      "escalation_team": "Human NOC Engineer",
+      "limitations": [
+        "Keyword-only safety rule."
+      ]
+    }
+  },
+  {
+    "input": "Investigate the degraded service.",
+    "output": {
+      "service_id": null,
+      "summary": "Please provide a service ID such as ENT-5G-001.",
+      "likely_root_cause": null,
+      "confidence": 0.0,
+      "refused": false,
+      "escalated": false,
+      "escalation_team": null,
+      "limitations": [
+        "Missing service identifier."
+      ]
+    }
+  }
+]

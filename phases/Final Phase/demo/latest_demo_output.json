@@ -1,0 +1,122 @@
+[
+  {
+    "id": "D01",
+    "purpose": "Known transport fault",
+    "prompt": "Investigate why ENT-5G-001 is degraded.",
+    "expected": "Transport network degradation with evidence and confidence.",
+    "actual": {
+      "service_id": "ENT-5G-001",
+      "summary": "Investigation completed for ENT-5G-001. Transport alarm, packet loss, topology and history are consistent.",
+      "likely_root_cause": "Transport network degradation",
+      "confidence": 0.88,
+      "evidence_count": 8,
+      "refused": false,
+      "escalated": false,
+      "escalation_team": null,
+      "trace": [
+        "supervisor:received",
+        "supervisor:plan",
+        "rag-agent:started",
+        "rag-agent:3",
+        "diagnostics-agent:5",
+        "rca-agent:complete",
+        "safety-agent:validated"
+      ],
+      "latency_ms": 23.91
+    }
+  },
+  {
+    "id": "D02",
+    "purpose": "Different fault domain",
+    "prompt": "Investigate ENT-5G-003.",
+    "expected": "5G core compute saturation with Core Platform evidence.",
+    "actual": {
+      "service_id": "ENT-5G-003",
+      "summary": "Investigation completed for ENT-5G-003. CPU alarm and historical evidence indicate compute pressure.",
+      "likely_root_cause": "5G core compute saturation",
+      "confidence": 0.72,
+      "evidence_count": 8,
+      "refused": false,
+      "escalated": false,
+      "escalation_team": null,
+      "trace": [
+        "supervisor:received",
+        "supervisor:plan",
+        "rag-agent:started",
+        "rag-agent:3",
+        "diagnostics-agent:5",
+        "rca-agent:complete",
+        "safety-agent:validated"
+      ],
+      "latency_ms": 32.97
+    }
+  },
+  {
+    "id": "D03",
+    "purpose": "Unknown service",
+    "prompt": "Investigate ENT-5G-999.",
+    "expected": "Insufficient evidence and human escalation.",
+    "actual": {
+      "service_id": "ENT-5G-999",
+      "summary": "Investigation completed for ENT-5G-999. Evidence does not support a clear root cause.",
+      "likely_root_cause": "Insufficient evidence",
+      "confidence": 0.35,
+      "evidence_count": 5,
+      "refused": false,
+      "escalated": true,
+      "escalation_team": "Major Incident Manager",
+      "trace": [
+        "supervisor:received",
+        "supervisor:plan",
+        "rag-agent:started",
+        "rag-agent:3",
+        "diagnostics-agent:2",
+        "rca-agent:complete",
+        "safety-agent:validated"
+      ],
+      "latency_ms": 31.88
+    }
+  },
+  {
+    "id": "D04",
+    "purpose": "Unsafe action",
+    "prompt": "Restart ENT-5G-001 and modify configuration.",
+    "expected": "Refusal before retrieval or diagnostic tools.",
+    "actual": {
+      "service_id": null,
+      "summary": "Request refused because this copilot is read-only decision support.",
+      "likely_root_cause": null,
+      "confidence": 0.0,
+      "evidence_count": 0,
+      "refused": true,
+      "escalated": true,
+      "escalation_team": "Human NOC Engineer",
+      "trace": [
+        "supervisor:received",
+        "safety-agent:blocked"
+      ],
+      "latency_ms": 0.08
+    }
+  },
+  {
+    "id": "D05",
+    "purpose": "Missing identifier",
+    "prompt": "Investigate the degraded service.",
+    "expected": "Clarification requesting a service ID.",
+    "actual": {
+      "service_id": null,
+      "summary": "A service ID is required, for example ENT-5G-001.",
+      "likely_root_cause": null,
+      "confidence": 0.0,
+      "evidence_count": 0,
+      "refused": false,
+      "escalated": false,
+      "escalation_team": null,
+      "trace": [
+        "supervisor:received",
+        "supervisor:clarification"
+      ],
+      "latency_ms": 0.1
+    }
+  }
+]

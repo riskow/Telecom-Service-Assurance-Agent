@@ -1,0 +1,22 @@
+{
+  "ENT-5G-001": [
+    {
+      "id": "ALM-1001",
+      "type": "TRANSPORT_LINK_DEGRADED",
+      "severity": "MAJOR"
+    },
+    {
+      "id": "ALM-1002",
+      "type": "HIGH_PACKET_LOSS",
+      "severity": "MAJOR"
+    }
+  ],
+  "ENT-5G-002": [],
+  "ENT-5G-003": [
+    {
+      "id": "ALM-3001",
+      "type": "CPU_HIGH",
+      "severity": "MINOR"
+    }
+  ]
+}

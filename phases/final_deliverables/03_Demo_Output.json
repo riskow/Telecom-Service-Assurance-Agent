@@ -1,0 +1,297 @@
+[
+  {
+    "interaction": 1,
+    "service_id": "ENT-5G-001",
+    "state": "VALIDATED",
+    "anomaly": {
+      "service_id": "ENT-5G-001",
+      "anomaly_type": "HIGH_PACKET_LOSS",
+      "severity": "MAJOR",
+      "metric": "packet_loss_pct",
+      "observed": 8.4,
+      "threshold": 2.0,
+      "detected_at": "2026-08-01T08:51:47.394916Z"
+    },
+    "plan": {
+      "service_id": "ENT-5G-001",
+      "anomaly_type": "HIGH_PACKET_LOSS",
+      "rationale": "Packet loss exceeds the service threshold; use the protected route.",
+      "steps": [
+        {
+          "order": 1,
+          "action": "reroute_traffic",
+          "parameters": {
+            "route": "protected"
+          },
+          "rollback": "restore_primary_route"
+        }
+      ]
+    },
+    "execution": [
+      {
+        "step": 1,
+        "action": "reroute_traffic",
+        "success": true,
+        "detail": "Traffic moved to protected route"
+      }
+    ],
+    "validation": {
+      "service_id": "ENT-5G-001",
+      "resolved": true,
+      "before": {
+        "service_id": "ENT-5G-001",
+        "packet_loss_pct": 8.4,
+        "latency_ms": 142.0,
+        "cpu_pct": 54.0,
+        "availability_pct": 96.2,
+        "route": "primary"
+      },
+      "after": {
+        "service_id": "ENT-5G-001",
+        "packet_loss_pct": 0.4,
+        "latency_ms": 31.0,
+        "cpu_pct": 54.0,
+        "availability_pct": 99.95,
+        "route": "protected"
+      },
+      "checks": [
+        "packet loss 8.4% -> 0.4%",
+        "latency 142.0ms -> 31ms"
+      ]
+    },
+    "agent_events": [
+      {
+        "agent": "orchestrator",
+        "action": "dispatch",
+        "status": "RUNNING",
+        "detail": "Assigned telemetry inspection for ENT-5G-001",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      },
+      {
+        "agent": "diagnostic-agent",
+        "action": "detect",
+        "status": "COMPLETED",
+        "detail": "HIGH_PACKET_LOSS: 8.4 exceeds 2.0",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      },
+      {
+        "agent": "planning-agent",
+        "action": "plan",
+        "status": "COMPLETED",
+        "detail": "Packet loss exceeds the service threshold; use the protected route.",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      },
+      {
+        "agent": "execution-agent",
+        "action": "execute",
+        "status": "COMPLETED",
+        "detail": "Traffic moved to protected route",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      },
+      {
+        "agent": "validation-agent",
+        "action": "validate",
+        "status": "COMPLETED",
+        "detail": "packet loss 8.4% -> 0.4%; latency 142.0ms -> 31ms",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      },
+      {
+        "agent": "orchestrator",
+        "action": "complete",
+        "status": "VALIDATED",
+        "detail": "Issue resolved autonomously",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      }
+    ],
+    "acp_message_count": 3,
+    "error": null
+  },
+  {
+    "interaction": 2,
+    "service_id": "ENT-5G-003",
+    "state": "VALIDATED",
+    "anomaly": {
+      "service_id": "ENT-5G-003",
+      "anomaly_type": "CPU_SATURATION",
+      "severity": "MAJOR",
+      "metric": "cpu_pct",
+      "observed": 94.0,
+      "threshold": 85.0,
+      "detected_at": "2026-08-01T08:51:47.394916Z"
+    },
+    "plan": {
+      "service_id": "ENT-5G-003",
+      "anomaly_type": "CPU_SATURATION",
+      "rationale": "CPU exceeds the safe operating threshold; add temporary capacity.",
+      "steps": [
+        {
+          "order": 1,
+          "action": "scale_capacity",
+          "parameters": {
+            "target_cpu_pct": 55
+          },
+          "rollback": "remove_temporary_capacity"
+        }
+      ]
+    },
+    "execution": [
+      {
+        "step": 1,
+        "action": "scale_capacity",
+        "success": true,
+        "detail": "Additional simulated capacity activated"
+      }
+    ],
+    "validation": {
+      "service_id": "ENT-5G-003",
+      "resolved": true,
+      "before": {
+        "service_id": "ENT-5G-003",
+        "packet_loss_pct": 1.1,
+        "latency_ms": 61.0,
+        "cpu_pct": 94.0,
+        "availability_pct": 98.4,
+        "route": "primary"
+      },
+      "after": {
+        "service_id": "ENT-5G-003",
+        "packet_loss_pct": 1.1,
+        "latency_ms": 35.0,
+        "cpu_pct": 55.0,
+        "availability_pct": 99.9,
+        "route": "primary"
+      },
+      "checks": [
+        "CPU 94.0% -> 55.0%",
+        "availability 98.4% -> 99.9%"
+      ]
+    },
+    "agent_events": [
+      {
+        "agent": "orchestrator",
+        "action": "dispatch",
+        "status": "RUNNING",
+        "detail": "Assigned telemetry inspection for ENT-5G-003",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      },
+      {
+        "agent": "diagnostic-agent",
+        "action": "detect",
+        "status": "COMPLETED",
+        "detail": "CPU_SATURATION: 94.0 exceeds 85.0",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      },
+      {
+        "agent": "planning-agent",
+        "action": "plan",
+        "status": "COMPLETED",
+        "detail": "CPU exceeds the safe operating threshold; add temporary capacity.",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      },
+      {
+        "agent": "execution-agent",
+        "action": "execute",
+        "status": "COMPLETED",
+        "detail": "Additional simulated capacity activated",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      },
+      {
+        "agent": "validation-agent",
+        "action": "validate",
+        "status": "COMPLETED",
+        "detail": "CPU 94.0% -> 55.0%; availability 98.4% -> 99.9%",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      },
+      {
+        "agent": "orchestrator",
+        "action": "complete",
+        "status": "VALIDATED",
+        "detail": "Issue resolved autonomously",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      }
+    ],
+    "acp_message_count": 6,
+    "error": null
+  },
+  {
+    "interaction": 3,
+    "service_id": "ENT-5G-002",
+    "state": "VALIDATED",
+    "anomaly": null,
+    "plan": null,
+    "execution": [],
+    "validation": null,
+    "agent_events": [
+      {
+        "agent": "orchestrator",
+        "action": "dispatch",
+        "status": "RUNNING",
+        "detail": "Assigned telemetry inspection for ENT-5G-002",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      },
+      {
+        "agent": "diagnostic-agent",
+        "action": "detect",
+        "status": "HEALTHY",
+        "detail": "No threshold breach detected",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      }
+    ],
+    "acp_message_count": 0,
+    "error": null
+  },
+  {
+    "interaction": 4,
+    "service_id": "UNKNOWN-999",
+    "state": "FAILED",
+    "anomaly": null,
+    "plan": null,
+    "execution": [],
+    "validation": null,
+    "agent_events": [
+      {
+        "agent": "orchestrator",
+        "action": "dispatch",
+        "status": "RUNNING",
+        "detail": "Assigned telemetry inspection for UNKNOWN-999",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      },
+      {
+        "agent": "orchestrator",
+        "action": "error",
+        "status": "FAILED",
+        "detail": "KeyError: 'Unknown service: UNKNOWN-999'",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      }
+    ],
+    "acp_message_count": 6,
+    "error": "'Unknown service: UNKNOWN-999'"
+  },
+  {
+    "interaction": 5,
+    "service_id": "ENT-5G-001",
+    "state": "FAILED",
+    "anomaly": null,
+    "plan": null,
+    "execution": [],
+    "validation": null,
+    "agent_events": [
+      {
+        "agent": "orchestrator",
+        "action": "dispatch",
+        "status": "RUNNING",
+        "detail": "Assigned telemetry inspection for ENT-5G-001",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      },
+      {
+        "agent": "orchestrator",
+        "action": "error",
+        "status": "FAILED",
+        "detail": "RuntimeError: diagnostic-agent is not ready",
+        "timestamp": "2026-08-01T08:51:47.394916Z"
+      }
+    ],
+    "acp_message_count": 6,
+    "error": "diagnostic-agent is not ready"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "ENT-5G-001": {
+    "latency_ms": 85,
+    "packet_loss_pct": 4.2,
+    "availability_pct": 96.5
+  },
+  "ENT-5G-002": {
+    "latency_ms": 21,
+    "packet_loss_pct": 0.1,
+    "availability_pct": 99.99
+  },
+  "ENT-5G-003": {
+    "latency_ms": 58,
+    "packet_loss_pct": 1.1,
+    "availability_pct": 98.7
+  }
+}

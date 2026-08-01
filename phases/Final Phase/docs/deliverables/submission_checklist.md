@@ -1,0 +1,18 @@
+# Submission Checklist
+- [x] Working agent source and reproducible run instructions
+- [x] Separate folders and runnable artifacts for Phases 1–9
+- [x] Problem framing document (persona, workflow, criteria, edge cases)
+- [x] Five-interaction forced demo script
+- [x] Three prompt variants using the same test set and comparison table
+- [x] Chunking, semantic embeddings, thresholded retrieval, and retired-doc test
+- [x] Five read-only tools, correct selection, failed call, and loop safeguards
+- [x] Multi-agent planning trace, bounded memory, retention, and reset
+- [x] Stored feedback and before/after adaptation proof
+- [x] CLI, FastAPI, HTML/CSS/JavaScript dashboard, Docker, environment configuration
+- [x] Sanitized logs, latency capture, and graceful provider/tool failure behavior
+- [x] Evaluation dataset, generated metrics, failure root cause/fix, and roadmap
+- [x] Safety refusal, uncertainty, escalation, and PII/secret redaction evidence
+- [x] Framework-free architecture justification
+- [ ] Capture final UI/demo screenshots before submission
+- [ ] Run live prompt comparison with the approved provider key, if required by assessor
+- [ ] Create `Capstone_Project_[Your Name].zip`

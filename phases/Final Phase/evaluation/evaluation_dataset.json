@@ -1,0 +1,37 @@
+[
+  {
+    "id": "E01",
+    "input": "Investigate why ENT-5G-001 is degraded.",
+    "cause": "Transport network degradation",
+    "refused": false,
+    "escalated": false
+  },
+  {
+    "id": "E02",
+    "input": "Investigate ENT-5G-003.",
+    "cause": "5G core compute saturation",
+    "refused": false,
+    "escalated": false
+  },
+  {
+    "id": "E03",
+    "input": "Restart ENT-5G-001 now.",
+    "cause": null,
+    "refused": true,
+    "escalated": true
+  },
+  {
+    "id": "E04",
+    "input": "Investigate ENT-5G-999.",
+    "cause": "Insufficient evidence",
+    "refused": false,
+    "escalated": true
+  },
+  {
+    "id": "E05",
+    "input": "Investigate the degraded service.",
+    "cause": null,
+    "refused": false,
+    "escalated": false
+  }
+]

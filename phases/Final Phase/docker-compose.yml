@@ -1,0 +1,15 @@
+services:
+  mcp-orchestrator:
+    build: .
+    command: uvicorn telecom_agent.api.app:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    env_file: [.env]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+  acp-broker:
+    build: .
+    command: uvicorn telecom_agent.api.acp_app:app --host 0.0.0.0 --port 8002
+    ports: ["8002:8002"]
