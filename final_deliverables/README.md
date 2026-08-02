@@ -14,8 +14,10 @@ From the repository root:
 ```powershell
 .\.venv\Scripts\python.exe -m pytest "phases\Final Phase\tests" -q
 .\.venv\Scripts\python.exe final_deliverables\03_Demo_Script.py
-.\.venv\Scripts\python.exe "evaluation\run_evaluation.py" --offline-embeddings
+.\.venv\Scripts\python.exe "evaluation\run_evaluation.py"
 ```
+
+The command above loads `OPENAI_API_KEY` from `phases/Final Phase/.env`, verifies the official OpenAI embeddings endpoint, and records provider evidence in `evaluation/latest_results.json`. Use `--offline` only to test the labelled keyword-fallback path.
 
 Run the dashboard with:
 

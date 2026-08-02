@@ -13,7 +13,7 @@ Status: **Meets the minimum evidence bar.** The official OpenAI API key was veri
 | Evaluation report with root cause and fix | Pass | `04_Evaluation_Report_UPDATED.docx` (latest regenerated copy; the original is currently open in Word) |
 | Safety enforcement | Pass | `test_execution_safety.py` — missing approval and non-allow-listed actions are blocked |
 | Framework usage/justification | Pass | FastAPI, FAISS, OpenAI SDK, MCP/ACP plus rationale in `05_Engineering_and_Product_Justification.docx` |
-| Prompt comparison rule | Pass (live evidence) | Three prompts × same three cases = nine live rows in `phases/phase_03_llm_prompting/prompt_comparison_table.md` |
+| Prompt comparison rule | Pass (live evidence) | Three prompts × same three cases = nine live rows in `evaluation/prompt_comparison.md`, with complete outputs in `evaluation/live_prompt_comparison_results.json` |
 
 ## Prompt comparison disclosure
 

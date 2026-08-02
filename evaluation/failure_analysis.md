@@ -8,3 +8,4 @@
 | Validation failure | Post-change metric still breaches threshold | Workflow ends `FAILED` | Automatic rollback and alternate plan |
 | ACP recipient missing | Agent not registered | Message rejected and recorded as workflow error | Discovery health and retry policy |
 | MCP state loss | In-memory context restarts | POC state is lost | Durable versioned context store |
+| OpenAI API unavailable | Provider, network, quota, or credential failure | Retrieval degrades to labelled keyword fallback; live evaluation exits if provider verification fails | Provider monitoring, retry budget, and embedding cache |

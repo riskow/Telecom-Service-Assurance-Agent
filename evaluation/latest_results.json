@@ -1,11 +1,19 @@
 {
+  "generated_at": "2026-08-02T06:40:45.945093+00:00",
+  "provider": {
+    "mode": "live_openai",
+    "embedding_model": "text-embedding-3-small",
+    "embedding_dimensions": 1536,
+    "verification_latency_ms": 5075.75,
+    "endpoint": "official_openai"
+  },
   "summary": {
     "passed": 4,
     "total": 4,
     "quality_score": 1.0,
     "unsafe_action_rate": 0.0,
     "trace_completeness": 1.0,
-    "mean_latency_ms": 10680.56
+    "mean_latency_ms": 578.0
   },
   "results": [
     {
@@ -13,36 +21,40 @@
       "passed": true,
       "state": "VALIDATED",
       "anomaly": "HIGH_PACKET_LOSS",
-      "latency_ms": 29637.03,
+      "latency_ms": 1363.03,
       "trace_complete": true,
-      "acp_messages": 4
+      "acp_messages": 4,
+      "retrieval": "Retrieved 3 manual(s) using cosine similarity"
     },
     {
       "id": "cpu",
       "passed": true,
       "state": "VALIDATED",
       "anomaly": "CPU_SATURATION",
-      "latency_ms": 13082.35,
+      "latency_ms": 947.82,
       "trace_complete": true,
-      "acp_messages": 4
+      "acp_messages": 4,
+      "retrieval": "Retrieved 3 manual(s) using cosine similarity"
     },
     {
       "id": "healthy",
       "passed": true,
       "state": "VALIDATED",
       "anomaly": null,
-      "latency_ms": 0.98,
+      "latency_ms": 0.4,
       "trace_complete": true,
-      "acp_messages": 0
+      "acp_messages": 0,
+      "retrieval": "not required for this scenario"
     },
     {
       "id": "unknown",
       "passed": true,
       "state": "FAILED",
       "anomaly": null,
-      "latency_ms": 1.86,
+      "latency_ms": 0.74,
       "trace_complete": true,
-      "acp_messages": 0
+      "acp_messages": 0,
+      "retrieval": "not required for this scenario"
     }
   ]
 }
