@@ -1,12 +1,38 @@
-# [Telecom-Service-Assurance-Agent]
+# **Telecom-Service-Assurance-Agent**
 
 A cloud-native POC for cooperating agents that detect, diagnose, and plan telecom remediation, with mandatory human approval before execution and validation.
 
 ## Autonomous network operation
 
-![Human-gated autonomous network operation](final_deliverables/assets/current_workflow.png)
+### Overview and human-gated control loop
 
-![Multi-agent telecom assurance architecture](final_deliverables/assets/engineering_architecture.png)
+![Autonomous network operations overview and human-gated control loop](docs/images/autonomous-network-operations/01-overview-control-loop.png)
+
+### Agent activity trace
+
+![Agent activity and validation event trace](docs/images/autonomous-network-operations/02-agent-event-trace.png)
+
+### Specialized agents
+
+![Diagnostic, Planning, Execution, and Validation agents](docs/images/autonomous-network-operations/03-specialized-agents.png)
+
+### Workflow history
+
+![Auditable autonomous remediation workflow history](docs/images/autonomous-network-operations/04-workflow-history.png)
+
+### Human approval gate
+
+![Mandatory human approval page](docs/images/autonomous-network-operations/05-human-approvals.png)
+
+### Memory and operator feedback
+
+![Multi-turn memory and operator feedback page](docs/images/autonomous-network-operations/06-memory-feedback.png)
+
+### Network telemetry
+
+![Network latency and packet-loss telemetry](docs/images/autonomous-network-operations/07-telemetry-charts.png)
+
+![Service-level telemetry and detected anomalies](docs/images/autonomous-network-operations/08-telemetry-anomalies.png)
 
 ## Problem
 
